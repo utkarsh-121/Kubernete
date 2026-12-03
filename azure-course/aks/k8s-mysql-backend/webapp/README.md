@@ -25,12 +25,13 @@ az login
 docker build --platform linux/amd64 -t python-webapp .
 
 # Step 2 - tag image with ACR
-docker tag python-webapp europenorthdemoacr.azurecr.io/apps/python-webapp
+docker tag python-webapp k8scontainerregacr.azurecr.io/apps/python-webapp
 
 # Azure docke container registry login 
-az acr login --name europenorthdemoacr
+az acr login --name k8scontainerregacr
 
-docker push europenorthdemoacr.azurecr.io/apps/python-webapp 
+#push the code to azure container registry
+docker push k8scontainerregacr.azurecr.io/apps/python-webapp 
 ```
 
 ```bash
